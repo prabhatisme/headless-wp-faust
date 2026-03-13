@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Faust.js Headless WP Portfolio
 
-## Getting Started
+A premium, high-performance single-page portfolio built with **Next.js**, **Faust.js**, and **Tailwind CSS**, integrated with **WordPress** as a headless CMS.
 
-First, run the development server:
+![Portfolio Preview](public/hero-asset.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- **Modern UI/UX**: Premium aesthetic with glassmorphism, background gradients, and blur elements.
+- **Dynamic Content**: Fetches Projects (Custom Post Types) and Blog Posts directly from WordPress via WPGraphQL.
+- **GSAP Animations**: Fluid reveal-on-scroll animations and interactive mouse-parallax effects in the Hero section.
+- **Skeleton Loaders**: Custom pulsing skeleton UI for smooth data loading transitions.
+- **Dark Mode**: Integrated dark/light mode toggle using `next-themes`.
+- **Responsive Design**: Fully optimized for mobile, tablet, and desktop viewports.
+- **Horizontal Scroll**: Smooth, snap-mandatory horizontal project gallery.
+
+## 🛠️ Tech Stack
+
+- **Frontend**: [Next.js](https://nextjs.org/) (Pages Router)
+- **Headless CMS**: [WordPress](https://wordpress.org/)
+- **Core Framework**: [Faust.js](https://faustjs.org/)
+- **Data Fetching**: [Apollo Client](https://www.apollographql.com/docs/react/) & [WPGraphQL](https://www.wpgraphql.com/)
+- **Animations**: [GSAP](https://greensock.com/gsap/) (ScrollTrigger & Parallax)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Themes**: `next-themes`
+
+## 🚀 Getting Started
+
+### 1. WordPress Setup
+Ensure you have a WordPress instance running with the following plugins:
+- **WPGraphQL**: Exposes your WP data via GraphQL.
+- **FaustWP**: Connects WP with the Faust.js frontend.
+- **CPT UI**: Used to create the `project` Custom Post Type.
+
+> **Important**: In CPT UI settings, make sure to enable "Show in GraphQL" for your Projects and set the plural/singular names as `projects` and `project`.
+
+### 2. Environment Variables
+Create a `.env.local` file in the root directory:
+```env
+NEXT_PUBLIC_WORDPRESS_URL=http://your-local-wp-site.test
+FAUST_SECRET_KEY=your_faust_secret_key_from_wp_settings
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Installation
+```bash
+# Install dependencies
+pnpm install
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Run development server
+pnpm dev
+```
+Open [http://localhost:3000](http://localhost:3000) to see your portfolio.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
+```text
+├── src/
+│   ├── components/      # UI Components (Hero, Navbar, Section, etc.)
+│   ├── pages/           # Next.js Pages & API routes
+│   ├── styles/          # Global CSS & Tailwind config
+│   └── wp-templates/    # Faust.js WordPress templates
+├── faust.config.js      # Faust.js configuration
+├── public/              # Static assets (images, icons)
+└── next.config.js       # Next.js configuration (withFaust)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 📝 Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding Projects
+1. Go to **Projects** > **Add New** in WordPress.
+2. Set a Title and Featured Image.
+3. Publish! The frontend will automatically fetch and display it in the **Featured Work** section.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Dark Mode Toggle
+The toggle is located in the top-right corner of the `Navbar`. It uses the `class` strategy in Tailwind CSS for immediate theme switching.
 
-## Deploy on Vercel
+## 🚢 Deployment (Vercel)
+The project is optimized for deployment on Vercel:
+1. Push your code to GitHub.
+2. Connect the repository to Vercel.
+3. Add the `NEXT_PUBLIC_WORDPRESS_URL` and `FAUST_SECRET_KEY` environment variables.
+4. Deploy!
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with ❤️ by [Pb](https://github.com/yourusername)
